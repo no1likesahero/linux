@@ -62,6 +62,7 @@ tcpmss_mt(const struct sk_buff *skb, struct xt_action_param *par)
 
 			mssval = (op[i+2] << 8) | op[i+3];
 
+
 			return (mssval >= info->mss_min &&
 				mssval <= info->mss_max) ^ info->invert;
 		}
@@ -90,11 +91,13 @@ static int tcpmss_mt_check(const struct xt_mtchk_param *par)
 	return 0;
 }
 
+
 static struct xt_match tcpmss_mt_reg[] __read_mostly = {
 	{
 		.name		= "tcpmss",
 		.family		= NFPROTO_IPV4,
 		.checkentry	= tcpmss_mt_check,
+
 		.match		= tcpmss_mt,
 		.matchsize	= sizeof(struct xt_tcpmss_match_info),
 		.proto		= IPPROTO_TCP,
@@ -104,6 +107,7 @@ static struct xt_match tcpmss_mt_reg[] __read_mostly = {
 		.name		= "tcpmss",
 		.family		= NFPROTO_IPV6,
 		.checkentry	= tcpmss_mt_check,
+
 		.match		= tcpmss_mt,
 		.matchsize	= sizeof(struct xt_tcpmss_match_info),
 		.proto		= IPPROTO_TCP,
